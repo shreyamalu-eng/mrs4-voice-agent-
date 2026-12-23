@@ -1,7 +1,10 @@
 {
   "name": "check_outage",
   "description": "Call this after verify_account returned verified true and data_left_gb is more than 0. Use the pincode from that result. If there is an outage, tell the caller the cause and fix time and do not troubleshoot.",
-  "pre_call_message": "Let me check for any network issue in your area.",
+  "pre_call_message": {
+    "en": "Let me check for any network issue in your area.",
+    "hi": "मैं देख रही हूँ कि आपके area में कोई network problem तो नहीं है।"
+  },
   "parameters": {
     "type": "object",
     "properties": {

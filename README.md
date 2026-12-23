@@ -33,7 +33,7 @@ flowchart TD
 
 | Part | Choice |
 |---|---|
-| Speech to text | Deepgram nova-3 (English), Bolna Syl (Hindi) |
+| Speech to text | Soniox v6, listening for Hindi and English together |
 | Language model | Gemma 4 26B, temperature 0.2 |
 | Text to speech | ElevenLabs Turbo v2.5 |
 | Tools | [verify_account](agent/tools/verify_account.json), [check_outage](agent/tools/check_outage.json), [run_line_test](agent/tools/run_line_test.json), [raise_ticket](agent/tools/raise_ticket.json) |

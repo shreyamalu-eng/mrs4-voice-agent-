@@ -1,7 +1,10 @@
 {
   "name": "raise_ticket",
   "description": "Call this only after you read the ticket summary to the caller and they said a clear yes in their next reply. Use it when the problem is not solved, or the caller asks for a technician or a ticket. Never call it when the caller only asks to talk to a human. Call it once per problem.",
-  "pre_call_message": "I am raising a ticket for our technical team now.",
+  "pre_call_message": {
+    "en": "I am raising a ticket for our technical team now.",
+    "hi": "मैं हमारी technical team के लिए ticket बना रही हूँ।"
+  },
   "parameters": {
     "type": "object",
     "properties": {

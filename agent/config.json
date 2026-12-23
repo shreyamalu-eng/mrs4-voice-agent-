@@ -95,20 +95,21 @@
         }
       },
       "transcriber": {
-        "task": "transcribe",
-        "delay": "medium",
-        "model": "nova-3",
-        "stream": true,
-        "encoding": "linear16",
-        "keywords": "Airtel, Xstream Fiber, ONT, router, fiber, recharge, Koramangala, Powai, Rohit, Sneha, Kiran",
+        "provider": "soniox",
+        "model": "stt-rt-v6",
         "language": "en",
-        "provider": "deepgram",
-        "endpointing": 300,
-        "hinglish_mode": false,
+        "language_hints": [
+          "hi",
+          "en"
+        ],
+        "language_hints_strict": true,
+        "stream": true,
+        "keywords": "Airtel, Xstream Fiber, ONT, router, fiber, recharge, Koramangala, Powai, Rohit, Sneha, Kiran",
+        "context": "A caller in India tells Airtel support that the internet is not working. The caller speaks Hindi, English or both, and reads out mobile numbers and account digits.",
+        "task": "transcribe",
+        "encoding": "linear16",
         "sampling_rate": 16000,
-        "vad_threshold": 0.5,
-        "noise_reduction": false,
-        "vad_prefix_padding_ms": 300
+        "endpointing": 300
       },
       "multilingual_config": {
         "enabled": true,
@@ -129,13 +130,19 @@
               }
             },
             "transcriber": {
-              "model": "nova-3",
-              "stream": true,
+              "provider": "soniox",
+              "model": "stt-rt-v6",
               "language": "en",
-              "provider": "deepgram",
-              "keywords": "Airtel, Xstream Fiber, ONT, router, fiber, recharge, Koramangala, Powai, Rohit, Sneha, Kiran"
+              "language_hints": [
+                "hi",
+                "en"
+              ],
+              "language_hints_strict": true,
+              "stream": true,
+              "keywords": "Airtel, Xstream Fiber, ONT, router, fiber, recharge, Koramangala, Powai, Rohit, Sneha, Kiran",
+              "context": "A caller in India tells Airtel support that the internet is not working. The caller speaks Hindi, English or both, and reads out mobile numbers and account digits."
             },
-            "handoff_message": "Let me connect you with {agent_name} who speaks {language}."
+            "handoff_message": "Sure, let's speak in English."
           },
           "hi": {
             "synthesizer": {
@@ -153,10 +160,17 @@
               }
             },
             "transcriber": {
-              "model": "syl",
-              "stream": true,
+              "provider": "soniox",
+              "model": "stt-rt-v6",
               "language": "hi",
-              "provider": "bolna"
+              "language_hints": [
+                "hi",
+                "en"
+              ],
+              "language_hints_strict": true,
+              "stream": true,
+              "keywords": "Airtel, Xstream Fiber, ONT, router, fiber, recharge, Koramangala, Powai, Rohit, Sneha, Kiran",
+              "context": "A caller in India tells Airtel support that the internet is not working. The caller speaks Hindi, English or both, and reads out mobile numbers and account digits."
             },
             "welcome_message": "नमस्ते, मैं आशा हूँ, Airtel internet support की AI assistant। यह call record हो रही है। मैं आपकी क्या मदद करूँ?"
           }

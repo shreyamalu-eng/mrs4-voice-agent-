@@ -2,7 +2,9 @@
 
 Real Bolna web calls. The caller is a computer voice, so accents and background noise are not covered.
 
-Reply delay over 27 replies in 9 calls: median 919 ms, worst 1,816 ms. It is the time from the caller stopping to Asha starting, from Bolna's own log. Tool time is not included. An earlier call today, not listed here, had one reply of 2,222 ms.
+Reply delay over 27 replies in 9 calls: median 919 ms, worst 1,816 ms. It is the time from the caller stopping to Asha starting, from Bolna's own log. Tool time is not included. An earlier test call, not listed here, had one reply of 2,222 ms. The worst today was 3,347 ms, in a live call with a real caller (section 10).
+
+Calls 1 to 9 used the first speech to text setup: Deepgram nova-3 for English and Bolna Syl for Hindi. It was changed to Soniox v6 after the live calls in section 10. The 9 calls were not run again.
 
 Call 8 was made before the transfer line was added. Calls 2, 3, 5, 6 and 9 were made before Asha started saying digits as words.
 
@@ -165,3 +167,15 @@ Call 8 was made before the transfer line was added. Calls 2, 3, 5, 6 and 9 were 
 - Asha: I am sorry, our system is not responding right now. Let me try once more.
 - Asha: Thank you. One moment while I check your account.
 - Asha: I am sorry, I cannot check this right now. I will tell our team that your internet is not working and I could not verify your account. I am transferring your call to our support team now. Thank you for calling Airtel.
+
+## 10. Live calls from the web page, with a real caller
+
+- **English, old setup: PASS.** Line fault found, then the caller asked for a person. Median reply delay 2,341 ms, worst 3,347 ms, over 8 replies. This is slower than the computer voice calls. Most of it was speech to text.
+- **Hindi from the first sentence, old setup: FAIL.** Asha was listening in English only, heard broken words and did not reply. Bolna detected Hindi but did not switch, because the sentence was too short.
+- **Fix:** one speech to text model, Soniox v6, listens for Hindi and English together from the start.
+- **Hindi from the first sentence, new setup: PASS.** One reply was timed, at 2,204 ms. This was a short call, so account check and ticket in Hindi are not tested on the new setup yet.
+
+  - Caller: नहीं चल रहा।
+  - Asha: मुझे सुनकर दुख हुआ कि आपका इंटरनेट काम नहीं कर रहा है। क्या आप मुझे अपना रजिस्टर्ड मोबाइल नंबर बता सकते हैं?
+  - Caller: प्लीज़ कॉल एंड करें।
+  - Asha: ठीक है, मैं आपकी कॉल अभी समाप्त कर रही हूँ। एयरटेल को कॉल करने के लिए धन्यवाद।
