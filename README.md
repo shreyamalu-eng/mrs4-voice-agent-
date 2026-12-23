@@ -7,6 +7,7 @@ Asha answers "my internet is not working" calls in English and Hindi. She checks
 - **Bolna agent ID:** `f99f049c-f3c5-42cb-802f-fb1c8103385c`
 - **Call link:** to be added
 - **Deck:** [submit/airtel-deck.pptx](submit/airtel-deck.pptx)
+- **Voice call transcripts and speed:** [submit/voice-tests.md](submit/voice-tests.md)
 - **Test set and results:** [submit/eval-set.csv](submit/eval-set.csv)
 
 ## How a call works
@@ -47,5 +48,6 @@ Put `BOLNA_API_KEY`, `CLASS_KEY` and `TRANSFER_NUMBER` in a file called `.env`. 
 
 ## Known limits
 
-- The transfer needs a real phone call. In chat it cannot connect, and Asha says so.
+- The transfer needs a real phone line. Bolna cannot transfer a web call, so there Asha gives the summary, asks the caller to call again if the call drops, and the call then goes quiet.
+- Voice tests used a computer voice. Real accents and noise are not tested yet.
 - The support API is a class sandbox. Tickets are not saved.

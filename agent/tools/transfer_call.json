@@ -1,7 +1,7 @@
 {
   "name": "transfer_call",
   "description": "Connects the caller to a human. Call this when the caller asks for a human, when verification fails twice, when a tool fails twice, or when you cannot help. First say a two-sentence summary of who the caller is, the problem and what was tried.",
-  "pre_call_message": "Please stay on the line. I am connecting you to a colleague.",
+  "pre_call_message": "",
   "parameters": {
     "type": "object",
     "properties": {
