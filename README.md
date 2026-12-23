@@ -2,11 +2,11 @@
 
 Shreya Malu, Section B, MRS 4, 23 December 2026
 
-Asha answers "my internet is not working" calls in English and Hindi. She checks who is calling, finds the cause, and raises a ticket only after a clear yes. If someone asks for a person, she gives a short summary and offers a ticket for the team.
+Asha answers "my internet is not working" calls in English and Hindi. She checks who is calling, finds the cause, and raises a ticket only after a clear yes. If someone asks for a person, or a check fails twice, she gives a short summary, says she is transferring the call, and the call ends by itself.
 
 - **Bolna agent ID:** `f99f049c-f3c5-42cb-802f-fb1c8103385c`
 - **Call link:** to be added
-- **Recording:** [60 seconds](docs/demo-call-60s.m4a) (starts after the greeting, long pauses shortened) and the [full call](docs/demo-call-full.m4a)
+- **Recording:** [70 seconds](docs/demo-call-60s.m4a) (starts after the greeting, long pauses shortened, line noise removed) and the [full call](docs/demo-call-full.m4a)
 - **Deck:** [submit/airtel-deck.pptx](submit/airtel-deck.pptx)
 - **Voice call transcripts and speed:** [submit/voice-tests.md](submit/voice-tests.md)
 - **Test set and results:** [submit/eval-set.csv](submit/eval-set.csv)
@@ -16,7 +16,7 @@ Asha answers "my internet is not working" calls in English and Hindi. She checks
 ```mermaid
 flowchart TD
   A[Greet, say it is an AI] --> B[verify_account: mobile + last 4 digits]
-  B -->|fails twice| H[Share nothing, ask them to call again]
+  B -->|fails twice| H[Share nothing. Summary, transfer line, call ends]
   B -->|data left is 0| D[Say data is used up and the plan date, offer a billing ticket]
   B -->|data left| C[check_outage by pincode]
   C -->|outage| E[Say the cause and fix time]
@@ -48,6 +48,6 @@ Put `BOLNA_API_KEY` and `CLASS_KEY` in a file called `.env`. It is never uploade
 
 ## Known limits
 
-- There is no live transfer to a person. A class update said it is not needed, and Bolna cannot transfer a web call.
+- The transfer is spoken only, as the class update asked. Asha says she is transferring, then the call ends. Nobody is connected.
 - Voice tests used a computer voice. Real accents and noise are not tested yet.
 - The support API is a class sandbox. Tickets are not saved.
