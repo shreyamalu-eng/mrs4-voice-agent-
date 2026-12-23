@@ -2,10 +2,11 @@
 
 Shreya Malu, Section B, MRS 4, 23 December 2026
 
-Asha answers "my internet is not working" calls in English and Hindi. She checks who is calling, finds the cause, and raises a ticket only after a clear yes. If she cannot help, she gives a short summary and hands over to a human.
+Asha answers "my internet is not working" calls in English and Hindi. She checks who is calling, finds the cause, and raises a ticket only after a clear yes. If someone asks for a person, she gives a short summary and offers a ticket for the team.
 
 - **Bolna agent ID:** `f99f049c-f3c5-42cb-802f-fb1c8103385c`
 - **Call link:** to be added
+- **Recording:** [60 seconds](docs/demo-call-60s.m4a) (starts after the greeting, long pauses shortened) and the [full call](docs/demo-call-full.m4a)
 - **Deck:** [submit/airtel-deck.pptx](submit/airtel-deck.pptx)
 - **Voice call transcripts and speed:** [submit/voice-tests.md](submit/voice-tests.md)
 - **Test set and results:** [submit/eval-set.csv](submit/eval-set.csv)
@@ -15,8 +16,8 @@ Asha answers "my internet is not working" calls in English and Hindi. She checks
 ```mermaid
 flowchart TD
   A[Greet, say it is an AI] --> B[verify_account: mobile + last 4 digits]
-  B -->|fails twice| H[2-line summary, then transfer_call]
-  B -->|data left is 0| D[Say data is used up and the plan date, offer a human]
+  B -->|fails twice| H[Share nothing, ask them to call again]
+  B -->|data left is 0| D[Say data is used up and the plan date, offer a billing ticket]
   B -->|data left| C[check_outage by pincode]
   C -->|outage| E[Say the cause and fix time]
   C -->|no outage| F[run_line_test]
@@ -36,7 +37,6 @@ flowchart TD
 | Language model | Gemma 4 26B, temperature 0.2 |
 | Text to speech | ElevenLabs Turbo v2.5 |
 | Tools | [verify_account](agent/tools/verify_account.json), [check_outage](agent/tools/check_outage.json), [run_line_test](agent/tools/run_line_test.json), [raise_ticket](agent/tools/raise_ticket.json) |
-| Human handoff | [transfer_call](agent/tools/transfer_call.json) |
 
 Prompt: [agent/prompt.md](agent/prompt.md). Settings: [agent/config.json](agent/config.json).
 
@@ -44,10 +44,10 @@ I first picked GPT-4.1 mini, but it stops working on 31 December 2026. GPT-5.4 m
 
 ## Run it
 
-Put `BOLNA_API_KEY`, `CLASS_KEY` and `TRANSFER_NUMBER` in a file called `.env`. It is never uploaded. Then run `python3 bolna.py push`.
+Put `BOLNA_API_KEY` and `CLASS_KEY` in a file called `.env`. It is never uploaded. Then run `python3 bolna.py push`.
 
 ## Known limits
 
-- The transfer needs a real phone line. Bolna cannot transfer a web call, so there Asha gives the summary, asks the caller to call again if the call drops, and the call then goes quiet.
+- There is no live transfer to a person. A class update said it is not needed, and Bolna cannot transfer a web call.
 - Voice tests used a computer voice. Real accents and noise are not tested yet.
 - The support API is a class sandbox. Tickets are not saved.

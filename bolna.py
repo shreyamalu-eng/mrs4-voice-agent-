@@ -15,11 +15,6 @@ def env():
         if "=" in line and not line.lstrip().startswith("#"):
             k, v = line.split("=", 1)
             out[k.strip()] = v.strip().strip("'\"")
-    n = "".join(c for c in out.get("TRANSFER_NUMBER", "") if c.isdigit())
-    if len(n) == 10:
-        n = "91" + n
-    if n:
-        out["TRANSFER_NUMBER"] = "+" + n
     return out
 
 ENV = env()
@@ -46,7 +41,7 @@ def body():
     task = cfg["task"]
     task["task_config"]["call_cancellation_prompt"] = (a / "hangup.md").read_text()
     tools, params = [], {}
-    for f in ("verify_account", "check_outage", "run_line_test", "raise_ticket", "transfer_call"):
+    for f in ("verify_account", "check_outage", "run_line_test", "raise_ticket"):
         t = json.loads((a / "tools" / (f + ".json")).read_text())
         params[t["name"]] = t.pop("value")
         tools.append(t)
@@ -56,7 +51,7 @@ def body():
     full = {"agent_config": {"agent_name": cfg["agent_name"], "agent_welcome_message": (a / "welcome.txt").read_text().strip(), "tasks": [task]},
             "agent_prompts": {"task_1": {"system_prompt": prompt}}}
     text = json.dumps(full)
-    for k in ("CLASS_KEY", "TRANSFER_NUMBER"):
+    for k in ("CLASS_KEY",):
         if not ENV.get(k):
             sys.exit(k + " is empty in .env")
         text = text.replace("${" + k + "}", ENV[k])
