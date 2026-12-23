@@ -1,3 +1,51 @@
-# MRS 4 voice agent
+# Airtel internet support: a voice agent
 
-Work starts on 23 December 2026.
+Shreya Malu, Section B, MRS 4, 23 December 2026
+
+Asha answers "my internet is not working" calls in English and Hindi. She checks who is calling, finds the cause, and raises a ticket only after a clear yes. If she cannot help, she gives a short summary and hands over to a human.
+
+- **Bolna agent ID:** `f99f049c-f3c5-42cb-802f-fb1c8103385c`
+- **Call link:** to be added
+- **Deck:** [submit/airtel-deck.pptx](submit/airtel-deck.pptx)
+- **Test set and results:** [submit/eval-set.csv](submit/eval-set.csv)
+
+## How a call works
+
+```mermaid
+flowchart TD
+  A[Greet, say it is an AI] --> B[verify_account: mobile + last 4 digits]
+  B -->|fails twice| H[2-line summary, then transfer_call]
+  B -->|data left is 0| D[Say data is used up and the plan date, offer a human]
+  B -->|data left| C[check_outage by pincode]
+  C -->|outage| E[Say the cause and fix time]
+  C -->|no outage| F[run_line_test]
+  F --> G[Self-fix step]
+  G -->|fixed| Z[Close the call]
+  G -->|still down| I[Read the summary, ask for a clear yes]
+  I -->|yes| J[raise_ticket, read the ID slowly]
+  I -->|no| K[No ticket]
+  J --> Z
+```
+
+## Parts
+
+| Part | Choice |
+|---|---|
+| Speech to text | Deepgram nova-3 (English), Bolna Syl (Hindi) |
+| Language model | Gemma 4 26B, temperature 0.2 |
+| Text to speech | ElevenLabs Turbo v2.5 |
+| Tools | [verify_account](agent/tools/verify_account.json), [check_outage](agent/tools/check_outage.json), [run_line_test](agent/tools/run_line_test.json), [raise_ticket](agent/tools/raise_ticket.json) |
+| Human handoff | [transfer_call](agent/tools/transfer_call.json) |
+
+Prompt: [agent/prompt.md](agent/prompt.md). Settings: [agent/config.json](agent/config.json).
+
+I first picked GPT-4.1 mini, but it stops working on 31 December 2026. GPT-5.4 mini said some replies twice. Gemma did not, and it costs less.
+
+## Run it
+
+Put `BOLNA_API_KEY`, `CLASS_KEY` and `TRANSFER_NUMBER` in a file called `.env`. It is never uploaded. Then run `python3 bolna.py push`.
+
+## Known limits
+
+- The transfer needs a real phone call. In chat it cannot connect, and Asha says so.
+- The support API is a class sandbox. Tickets are not saved.

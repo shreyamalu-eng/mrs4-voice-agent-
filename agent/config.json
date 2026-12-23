@@ -1,0 +1,169 @@
+{
+  "agent_name": "Airtel Internet Support",
+  "task": {
+    "task_type": "conversation",
+    "toolchain": {
+      "execution": "parallel",
+      "pipelines": [
+        [
+          "transcriber",
+          "llm",
+          "synthesizer"
+        ]
+      ]
+    },
+    "task_config": {
+      "voicemail": false,
+      "use_fillers": false,
+      "dtmf_enabled": false,
+      "ambient_noise": false,
+      "inbound_limit": -1,
+      "backchanneling": false,
+      "call_terminate": 480,
+      "auto_reschedule": false,
+      "chat_first_turn": "welcome",
+      "optimize_latency": true,
+      "incremental_delay": 300,
+      "ambient_noise_track": "office-ambience",
+      "call_hangup_message": {
+        "en": "Thank you for calling Airtel. Goodbye.",
+        "hi": "Airtel को call करने के लिए धन्यवाद। नमस्ते।"
+      },
+      "check_if_user_online": true,
+      "hangup_after_LLMCall": true,
+      "hangup_after_silence": 25,
+      "inbound_ring_duration": 0,
+      "welcome_message_delay": 0,
+      "disallow_unknown_numbers": false,
+      "voicemail_check_interval": 7.0,
+      "check_user_online_message": {
+        "en": "Hello, are you still on the line?",
+        "hi": "Hello, क्या आप अभी भी लाइन पर हैं?"
+      },
+      "backchanneling_message_gap": 5,
+      "backchanneling_start_delay": 5,
+      "interruption_backoff_period": 0,
+      "interruptible_hangup_message": false,
+      "voicemail_detection_duration": 30.0,
+      "discard_pre_welcome_utterance": false,
+      "voicemail_min_transcript_length": 7,
+      "number_of_words_for_interruption": 2,
+      "trigger_user_online_message_after": 12,
+      "user_online_message_in_llm_history": false
+    },
+    "tools_config": {
+      "input": {
+        "format": "wav",
+        "provider": "vobiz"
+      },
+      "output": {
+        "format": "wav",
+        "provider": "vobiz"
+      },
+      "llm_agent": {
+        "agent_type": "simple_llm_agent",
+        "llm_config": {
+          "model": "google/gemma-4-26B-A4B-it",
+          "family": "openai",
+          "provider": "bolna",
+          "max_tokens": 250,
+          "temperature": 0.2,
+          "request_json": false,
+          "agent_flow_type": "streaming",
+          "use_responses_api": false,
+          "min_p": 0.1,
+          "top_p": 0.9,
+          "top_k": 0
+        },
+        "agent_flow_type": "streaming"
+      },
+      "synthesizer": {
+        "stream": true,
+        "caching": true,
+        "provider": "elevenlabs",
+        "buffer_size": 40,
+        "audio_format": "wav",
+        "expressive_tags": false,
+        "provider_config": {
+          "model": "eleven_turbo_v2_5",
+          "speed": 1.0,
+          "style": 0.0,
+          "voice": "Tripti - Calm and Clear",
+          "voice_id": "1Z7Y8o9cvUeWq8oLKgMY",
+          "temperature": 0.5,
+          "similarity_boost": 0.75
+        }
+      },
+      "transcriber": {
+        "task": "transcribe",
+        "delay": "medium",
+        "model": "nova-3",
+        "stream": true,
+        "encoding": "linear16",
+        "keywords": "Airtel, Xstream Fiber, ONT, router, fiber, recharge, Koramangala, Powai, Rohit, Sneha, Kiran",
+        "language": "en",
+        "provider": "deepgram",
+        "endpointing": 300,
+        "hinglish_mode": false,
+        "sampling_rate": 16000,
+        "vad_threshold": 0.5,
+        "noise_reduction": false,
+        "vad_prefix_padding_ms": 300
+      },
+      "multilingual_config": {
+        "enabled": true,
+        "languages": {
+          "en": {
+            "synthesizer": {
+              "stream": true,
+              "provider": "elevenlabs",
+              "buffer_size": 40,
+              "provider_config": {
+                "model": "eleven_turbo_v2_5",
+                "speed": 1,
+                "style": 0,
+                "voice": "Tripti - Calm and Clear",
+                "voice_id": "1Z7Y8o9cvUeWq8oLKgMY",
+                "temperature": 0.5,
+                "similarity_boost": 0.75
+              }
+            },
+            "transcriber": {
+              "model": "nova-3",
+              "stream": true,
+              "language": "en",
+              "provider": "deepgram",
+              "keywords": "Airtel, Xstream Fiber, ONT, router, fiber, recharge, Koramangala, Powai, Rohit, Sneha, Kiran"
+            },
+            "handoff_message": "Let me connect you with {agent_name} who speaks {language}."
+          },
+          "hi": {
+            "synthesizer": {
+              "stream": true,
+              "provider": "elevenlabs",
+              "buffer_size": 220,
+              "provider_config": {
+                "model": "eleven_turbo_v2_5",
+                "speed": 1,
+                "style": 0,
+                "voice": "Tripti - Soothing Customer Care Agent",
+                "voice_id": "1Z7Y8o9cvUeWq8oLKgMY",
+                "temperature": 0.5,
+                "similarity_boost": 0.6
+              }
+            },
+            "transcriber": {
+              "model": "syl",
+              "stream": true,
+              "language": "hi",
+              "provider": "bolna"
+            },
+            "welcome_message": "नमस्ते, मैं आशा हूँ, Airtel internet support की AI assistant। यह call record हो रही है। मैं आपकी क्या मदद करूँ?"
+          }
+        },
+        "active_language": "en",
+        "language_switch_trigger": "requested_or_auto_detected"
+      }
+    }
+  }
+}
